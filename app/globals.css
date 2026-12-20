@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 246 247 249; --panel: 255 255 255; --line: 214 220 230;
+  --fg: 16 24 40; --mute: 90 102 122; --accent: 160 96 0; --ok: 18 128 76; --bad: 190 50 50;
+}
+.dark {
+  --ink: 11 19 32; --panel: 16 27 45; --line: 36 52 78;
+  --fg: 220 230 245; --mute: 138 154 180; --accent: 242 184 75; --ok: 96 211 148; --bad: 255 124 124;
+}
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-fg font-sans antialiased; }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; }
+::selection { background: rgb(var(--accent) / 0.3); }
+.cursor { display: inline-block; width: 0.55ch; height: 1em; vertical-align: -0.15em; background: rgb(var(--accent)); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
